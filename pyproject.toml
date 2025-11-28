@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_multi-chat-mcp-server"
+version = "0.1.0"
+description = "Multi-Chat MCP Server (Google Chat Included)"
+authors = [{name = "Sivaprakash Kumar", email = "siva010928@gmail.com"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "google-auth",
+    "google-auth-oauthlib",
+    "google-auth-httplib2",
+    "google-api-python-client",
+    "pyyaml",
+    "fastapi>=0.70.0",
+    "uvicorn>=0.15.0",
+    "httpx>=0.21.0",
+    "fastmcp>=0.1.0",
+    "google-api-core>=2.11.0"
+]
+
+[project.scripts]
+multi-chat-mcp-server = "src.server:main"
+
+[project.optional-dependencies]
+semantic-search = [
+    "numpy>=1.19.0",
+    "sentence-transformers>=2.2.0"
+]
